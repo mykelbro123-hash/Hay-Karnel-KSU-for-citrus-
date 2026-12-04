@@ -10,7 +10,7 @@
 		compatible = "operating-points-v2";
 
 		opp-980000000 {
-			opp-hz = /bits/ 64 <980000000>;
+			opp-hz = /bits/ 64 <950000000>;
 			opp-microvolt = <RPMH_REGULATOR_LEVEL_TURBO_L1>;
 		};
 
@@ -106,7 +106,7 @@
 		qcom,id = <0>;
 		qcom,chipid = <0x06010000>;
 
-		qcom,initial-pwrlevel = <6>;
+		qcom,initial-pwrlevel = <10>;
 		qcom,idle-timeout = <58>;
 
 		qcom,ubwc-mode = <1>;
@@ -170,7 +170,7 @@
 		/* Context aware jump busy penalty in us */
 		qcom,ca-busy-penalty = <12000>;
 		/* Context aware jump target power level */
-		qcom,ca-target-pwrlevel = <5>;
+		qcom,ca-target-pwrlevel = <9>;
 
 		nvmem-cells = <&gpu_speed_bin>, <&gpu_gaming_bin>;
 		nvmem-cell-names = "speed_bin", "gaming_bin";
@@ -199,25 +199,25 @@
 
 			/* 4K Page Pool configuration */
 			qcom,gpu-mempool@0 {
-				reg = <0>;
+				reg = <4>;
 				qcom,mempool-page-size = <4096>;
 				qcom,mempool-allocate;
 			};
 			/* 8K Page Pool configuration */
 			qcom,gpu-mempool@1 {
-				reg = <1>;
+				reg = <5>;
 				qcom,mempool-page-size = <8192>;
 				qcom,mempool-allocate;
 			};
 			/* 64K Page Pool configuration */
 			qcom,gpu-mempool@2 {
-				reg = <2>;
+				reg = <6>;
 				qcom,mempool-page-size = <65536>;
 				qcom,mempool-reserved = <256>;
 			};
 			/* 1M Page Pool configuration */
 			qcom,gpu-mempool@3 {
-				reg = <3>;
+				reg = <7>;
 				qcom,mempool-page-size = <1048576>;
 				qcom,mempool-reserved = <32>;
 			};
@@ -231,26 +231,26 @@
 
 			/* 4K Page Pool configuration */
 			qcom,gpu-mempool@0 {
-				reg = <0>;
+				reg = <4>;
 				qcom,mempool-page-size = <4096>;
 				qcom,mempool-allocate;
 			};
 			/* 8K Page Pool configuration */
 			qcom,gpu-mempool@1 {
-				reg = <1>;
+				reg = <5>;
 				qcom,mempool-page-size = <8192>;
 				qcom,mempool-allocate;
 			};
 			/* 64K Page Pool configuration */
 			qcom,gpu-mempool@2 {
-				reg = <2>;
+				reg = <6>;
 				qcom,mempool-page-size = <65536>;
 				qcom,mempool-allocate;
 				qcom,mempool-max-pages = <256>;
 			};
 			/* 1M Page Pool configuration */
 			qcom,gpu-mempool@3 {
-				reg = <3>;
+				reg = <7>;
 				qcom,mempool-page-size = <1048576>;
 				qcom,mempool-allocate;
 				qcom,mempool-max-pages = <32>;
@@ -276,21 +276,62 @@
 
 				qcom,speed-bin = <0>;
 
-				qcom,initial-pwrlevel = <6>;
-				qcom,ca-target-pwrlevel = <5>;
+				qcom,initial-pwrlevel = <10>;
+				qcom,ca-target-pwrlevel = <9>;
+		/* TURBO_L1 - OC 1200 MHz */
+		qcom,gpu-pwrlevel@0 {
+			reg = <0>;
+			qcom,gpu-freq = <1200000000>;
+
+			qcom,bus-freq = <11>;
+			qcom,bus-min = <10>;
+			qcom,bus-max = <11>;
+		};
+
+		/* TURBO_L1 - OC 1140 MHz */
+		qcom,gpu-pwrlevel@1 {
+			reg = <1>;
+			qcom,gpu-freq = <1140000000>;
+
+			qcom,bus-freq = <11>;
+			qcom,bus-min = <10>;
+			qcom,bus-max = <11>;
+		};
+
+		/* TURBO_L1 - OC 1080 MHz */
+		qcom,gpu-pwrlevel@2 {
+			reg = <2>;
+			qcom,gpu-freq = <1080000000>;
+
+			qcom,bus-freq = <11>;
+			qcom,bus-min = <10>;
+			qcom,bus-max = <11>;
+		};
+
+		/* TURBO_L1 - OC 1020 MHz */
+		qcom,gpu-pwrlevel@3 {
+			reg = <3>;
+			qcom,gpu-freq = <1020000000>;
+
+			qcom,bus-freq = <11>;
+			qcom,bus-min = <10>;
+			qcom,bus-max = <11>;
+		};
+
+
 
 				/* TURBO_L1 */
-				qcom,gpu-pwrlevel@0 {
-					reg = <0>;
-					qcom,gpu-freq = <980000000>;
+				qcom,gpu-pwrlevel@4 {
+					reg = <4>;
+					qcom,gpu-freq = <950000000>;
 					qcom,bus-freq = <11>;
 					qcom,bus-min = <10>;
 					qcom,bus-max = <11>;
 				};
 
 				/* TURBO */
-				qcom,gpu-pwrlevel@1 {
-					reg = <1>;
+				qcom,gpu-pwrlevel@5 {
+					reg = <5>;
 					qcom,gpu-freq = <900000000>;
 					qcom,bus-freq = <11>;
 					qcom,bus-min = <10>;
@@ -298,8 +339,8 @@
 				};
 
 				/* NOM_L1 */
-				qcom,gpu-pwrlevel@2 {
-					reg = <2>;
+				qcom,gpu-pwrlevel@6 {
+					reg = <6>;
 					qcom,gpu-freq = <820000000>;
 					qcom,bus-freq = <10>;
 					qcom,bus-min = <10>;
@@ -307,8 +348,8 @@
 				};
 
 				/* NOM */
-				qcom,gpu-pwrlevel@3 {
-					reg = <3>;
+				qcom,gpu-pwrlevel@7 {
+					reg = <7>;
 					qcom,gpu-freq = <745000000>;
 					qcom,bus-freq = <9>;
 					qcom,bus-min = <8>;
@@ -316,8 +357,8 @@
 				};
 
 				/* SVS_L1 */
-				qcom,gpu-pwrlevel@4 {
-					reg = <4>;
+				qcom,gpu-pwrlevel@8 {
+					reg = <8>;
 					qcom,gpu-freq = <600000000>;
 					qcom,bus-freq = <8>;
 					qcom,bus-min = <8>;
@@ -325,8 +366,8 @@
 				};
 
 				/* SVS */
-				qcom,gpu-pwrlevel@5 {
-					reg = <5>;
+				qcom,gpu-pwrlevel@9 {
+					reg = <9>;
 					qcom,gpu-freq = <465000000>;
 					qcom,bus-freq = <7>;
 					qcom,bus-min = <5>;
@@ -334,8 +375,8 @@
 				};
 
 				/* LOW SVS */
-				qcom,gpu-pwrlevel@6 {
-					reg = <6>;
+				qcom,gpu-pwrlevel@10 {
+					reg = <10>;
 					qcom,gpu-freq = <320000000>;
 					qcom,bus-freq = <4>;
 					qcom,bus-min = <3>;
@@ -343,8 +384,8 @@
 				};
 
 				/* XO */
-				qcom,gpu-pwrlevel@7 {
-					reg = <7>;
+				qcom,gpu-pwrlevel@11 {
+					reg = <11>;
 					qcom,gpu-freq = <0>;
 					qcom,bus-freq = <0>;
 					qcom,bus-min = <0>;
@@ -358,21 +399,62 @@
 
 				qcom,speed-bin = <206>;
 
-				qcom,initial-pwrlevel = <6>;
-				qcom,ca-target-pwrlevel = <5>;
+				qcom,initial-pwrlevel = <10>;
+				qcom,ca-target-pwrlevel = <9>;
+		/* TURBO_L1 - OC 1200 MHz */
+		qcom,gpu-pwrlevel@0 {
+			reg = <0>;
+			qcom,gpu-freq = <1200000000>;
+
+			qcom,bus-freq = <11>;
+			qcom,bus-min = <10>;
+			qcom,bus-max = <11>;
+		};
+
+		/* TURBO_L1 - OC 1140 MHz */
+		qcom,gpu-pwrlevel@1 {
+			reg = <1>;
+			qcom,gpu-freq = <1140000000>;
+
+			qcom,bus-freq = <11>;
+			qcom,bus-min = <10>;
+			qcom,bus-max = <11>;
+		};
+
+		/* TURBO_L1 - OC 1080 MHz */
+		qcom,gpu-pwrlevel@2 {
+			reg = <2>;
+			qcom,gpu-freq = <1080000000>;
+
+			qcom,bus-freq = <11>;
+			qcom,bus-min = <10>;
+			qcom,bus-max = <11>;
+		};
+
+		/* TURBO_L1 - OC 1020 MHz */
+		qcom,gpu-pwrlevel@3 {
+			reg = <3>;
+			qcom,gpu-freq = <1020000000>;
+
+			qcom,bus-freq = <11>;
+			qcom,bus-min = <10>;
+			qcom,bus-max = <11>;
+		};
+
+
 
 				/* TURBO_L1 */
-				qcom,gpu-pwrlevel@0 {
-					reg = <0>;
-					qcom,gpu-freq = <980000000>;
+				qcom,gpu-pwrlevel@4 {
+					reg = <4>;
+					qcom,gpu-freq = <950000000>;
 					qcom,bus-freq = <11>;
 					qcom,bus-min = <10>;
 					qcom,bus-max = <11>;
 				};
 
 				/* TURBO */
-				qcom,gpu-pwrlevel@1 {
-					reg = <1>;
+				qcom,gpu-pwrlevel@5 {
+					reg = <5>;
 					qcom,gpu-freq = <900000000>;
 					qcom,bus-freq = <11>;
 					qcom,bus-min = <10>;
@@ -380,8 +462,8 @@
 				};
 
 				/* NOM_L1 */
-				qcom,gpu-pwrlevel@2 {
-					reg = <2>;
+				qcom,gpu-pwrlevel@6 {
+					reg = <6>;
 					qcom,gpu-freq = <820000000>;
 					qcom,bus-freq = <10>;
 					qcom,bus-min = <10>;
@@ -389,8 +471,8 @@
 				};
 
 				/* NOM */
-				qcom,gpu-pwrlevel@3 {
-					reg = <3>;
+				qcom,gpu-pwrlevel@7 {
+					reg = <7>;
 					qcom,gpu-freq = <745000000>;
 					qcom,bus-freq = <9>;
 					qcom,bus-min = <8>;
@@ -398,8 +480,8 @@
 				};
 
 				/* SVS_L1 */
-				qcom,gpu-pwrlevel@4 {
-					reg = <4>;
+				qcom,gpu-pwrlevel@8 {
+					reg = <8>;
 					qcom,gpu-freq = <600000000>;
 					qcom,bus-freq = <8>;
 					qcom,bus-min = <8>;
@@ -407,8 +489,8 @@
 				};
 
 				/* SVS */
-				qcom,gpu-pwrlevel@5 {
-					reg = <5>;
+				qcom,gpu-pwrlevel@9 {
+					reg = <9>;
 					qcom,gpu-freq = <465000000>;
 					qcom,bus-freq = <7>;
 					qcom,bus-min = <5>;
@@ -416,8 +498,8 @@
 				};
 
 				/* LOW SVS */
-				qcom,gpu-pwrlevel@6 {
-					reg = <6>;
+				qcom,gpu-pwrlevel@10 {
+					reg = <10>;
 					qcom,gpu-freq = <320000000>;
 					qcom,bus-freq = <4>;
 					qcom,bus-min = <3>;
@@ -425,8 +507,8 @@
 				};
 
 				/* XO */
-				qcom,gpu-pwrlevel@7 {
-					reg = <7>;
+				qcom,gpu-pwrlevel@11 {
+					reg = <11>;
 					qcom,gpu-freq = <0>;
 					qcom,bus-freq = <0>;
 					qcom,bus-min = <0>;
@@ -440,12 +522,53 @@
 
 				qcom,speed-bin = <200>;
 
-				qcom,initial-pwrlevel = <6>;
-				qcom,ca-target-pwrlevel = <5>;
+				qcom,initial-pwrlevel = <10>;
+				qcom,ca-target-pwrlevel = <9>;
+		/* TURBO_L1 - OC 1200 MHz */
+		qcom,gpu-pwrlevel@0 {
+			reg = <0>;
+			qcom,gpu-freq = <1200000000>;
+
+			qcom,bus-freq = <11>;
+			qcom,bus-min = <10>;
+			qcom,bus-max = <11>;
+		};
+
+		/* TURBO_L1 - OC 1140 MHz */
+		qcom,gpu-pwrlevel@1 {
+			reg = <1>;
+			qcom,gpu-freq = <1140000000>;
+
+			qcom,bus-freq = <11>;
+			qcom,bus-min = <10>;
+			qcom,bus-max = <11>;
+		};
+
+		/* TURBO_L1 - OC 1080 MHz */
+		qcom,gpu-pwrlevel@2 {
+			reg = <2>;
+			qcom,gpu-freq = <1080000000>;
+
+			qcom,bus-freq = <11>;
+			qcom,bus-min = <10>;
+			qcom,bus-max = <11>;
+		};
+
+		/* TURBO_L1 - OC 1020 MHz */
+		qcom,gpu-pwrlevel@3 {
+			reg = <3>;
+			qcom,gpu-freq = <1020000000>;
+
+			qcom,bus-freq = <11>;
+			qcom,bus-min = <10>;
+			qcom,bus-max = <11>;
+		};
+
+
 
 				/* TURBO_L1 */
-				qcom,gpu-pwrlevel@0 {
-					reg = <0>;
+				qcom,gpu-pwrlevel@4 {
+					reg = <4>;
 					qcom,gpu-freq = <950000000>;
 					qcom,bus-freq = <11>;
 					qcom,bus-min = <10>;
@@ -453,8 +576,8 @@
 				};
 
 				/* TURBO */
-				qcom,gpu-pwrlevel@1 {
-					reg = <1>;
+				qcom,gpu-pwrlevel@5 {
+					reg = <5>;
 					qcom,gpu-freq = <900000000>;
 					qcom,bus-freq = <11>;
 					qcom,bus-min = <10>;
@@ -462,8 +585,8 @@
 				};
 
 				/* NOM_L1 */
-				qcom,gpu-pwrlevel@2 {
-					reg = <2>;
+				qcom,gpu-pwrlevel@6 {
+					reg = <6>;
 					qcom,gpu-freq = <820000000>;
 					qcom,bus-freq = <10>;
 					qcom,bus-min = <10>;
@@ -471,8 +594,8 @@
 				};
 
 				/* NOM */
-				qcom,gpu-pwrlevel@3 {
-					reg = <3>;
+				qcom,gpu-pwrlevel@7 {
+					reg = <7>;
 					qcom,gpu-freq = <745000000>;
 					qcom,bus-freq = <9>;
 					qcom,bus-min = <8>;
@@ -480,12 +603,113 @@
 				};
 
 				/* SVS_L1 */
-				qcom,gpu-pwrlevel@4 {
-					reg = <4>;
+				qcom,gpu-pwrlevel@8 {
+					reg = <8>;
 					qcom,gpu-freq = <600000000>;
 					qcom,bus-freq = <8>;
 					qcom,bus-min = <8>;
 					qcom,bus-max = <9>;
+				};
+
+				/* SVS */
+				qcom,gpu-pwrlevel@9 {
+					reg = <9>;
+					qcom,gpu-freq = <465000000>;
+					qcom,bus-freq = <7>;
+					qcom,bus-min = <5>;
+					qcom,bus-max = <8>;
+				};
+
+				/* LOW SVS */
+				qcom,gpu-pwrlevel@10 {
+					reg = <10>;
+					qcom,gpu-freq = <320000000>;
+					qcom,bus-freq = <4>;
+					qcom,bus-min = <3>;
+					qcom,bus-max = <5>;
+				};
+
+				/* XO */
+				qcom,gpu-pwrlevel@11 {
+					reg = <11>;
+					qcom,gpu-freq = <0>;
+					qcom,bus-freq = <0>;
+					qcom,bus-min = <0>;
+					qcom,bus-max = <0>;
+				};
+			};
+
+			qcom,gpu-pwrlevels-3 {
+				#address-cells = <1>;
+				#size-cells = <0>;
+
+				qcom,speed-bin = <157>;
+
+				qcom,initial-pwrlevel = <7>;
+				qcom,ca-target-pwrlevel = <6>;
+
+				/* NOM */
+				qcom,gpu-pwrlevel@4 {
+					reg = <4>;
+					qcom,gpu-freq = <745000000>;
+					qcom,bus-freq = <11>;
+					qcom,bus-min = <9>;
+					qcom,bus-max = <11>;
+				};
+
+				/* SVS_L1 */
+				qcom,gpu-pwrlevel@5 {
+					reg = <5>;
+					qcom,gpu-freq = <600000000>;
+					qcom,bus-freq = <8>;
+					qcom,bus-min = <8>;
+					qcom,bus-max = <10>;
+				};
+
+				/* SVS */
+				qcom,gpu-pwrlevel@6 {
+					reg = <6>;
+					qcom,gpu-freq = <465000000>;
+					qcom,bus-freq = <7>;
+					qcom,bus-min = <5>;
+					qcom,bus-max = <8>;
+				};
+
+				/* LOW SVS */
+				qcom,gpu-pwrlevel@7 {
+					reg = <7>;
+					qcom,gpu-freq = <320000000>;
+					qcom,bus-freq = <4>;
+					qcom,bus-min = <3>;
+					qcom,bus-max = <5>;
+				};
+
+				/* XO */
+				qcom,gpu-pwrlevel@8 {
+					reg = <8>;
+					qcom,gpu-freq = <0>;
+					qcom,bus-freq = <0>;
+					qcom,bus-min = <0>;
+					qcom,bus-max = <0>;
+				};
+			};
+
+			qcom,gpu-pwrlevels-4 {
+				#address-cells = <1>;
+				#size-cells = <0>;
+
+				qcom,speed-bin = <127>;
+
+				qcom,initial-pwrlevel = <6>;
+				qcom,ca-target-pwrlevel = <5>;
+
+				/* SVS_L1 */
+				qcom,gpu-pwrlevel@4 {
+					reg = <4>;
+					qcom,gpu-freq = <600000000>;
+					qcom,bus-freq = <11>;
+					qcom,bus-min = <8>;
+					qcom,bus-max = <11>;
 				};
 
 				/* SVS */
@@ -494,7 +718,7 @@
 					qcom,gpu-freq = <465000000>;
 					qcom,bus-freq = <7>;
 					qcom,bus-min = <5>;
-					qcom,bus-max = <8>;
+					qcom,bus-max = <9>;
 				};
 
 				/* LOW SVS */
@@ -509,107 +733,6 @@
 				/* XO */
 				qcom,gpu-pwrlevel@7 {
 					reg = <7>;
-					qcom,gpu-freq = <0>;
-					qcom,bus-freq = <0>;
-					qcom,bus-min = <0>;
-					qcom,bus-max = <0>;
-				};
-			};
-
-			qcom,gpu-pwrlevels-3 {
-				#address-cells = <1>;
-				#size-cells = <0>;
-
-				qcom,speed-bin = <157>;
-
-				qcom,initial-pwrlevel = <3>;
-				qcom,ca-target-pwrlevel = <2>;
-
-				/* NOM */
-				qcom,gpu-pwrlevel@0 {
-					reg = <0>;
-					qcom,gpu-freq = <745000000>;
-					qcom,bus-freq = <11>;
-					qcom,bus-min = <9>;
-					qcom,bus-max = <11>;
-				};
-
-				/* SVS_L1 */
-				qcom,gpu-pwrlevel@1 {
-					reg = <1>;
-					qcom,gpu-freq = <600000000>;
-					qcom,bus-freq = <8>;
-					qcom,bus-min = <8>;
-					qcom,bus-max = <10>;
-				};
-
-				/* SVS */
-				qcom,gpu-pwrlevel@2 {
-					reg = <2>;
-					qcom,gpu-freq = <465000000>;
-					qcom,bus-freq = <7>;
-					qcom,bus-min = <5>;
-					qcom,bus-max = <8>;
-				};
-
-				/* LOW SVS */
-				qcom,gpu-pwrlevel@3 {
-					reg = <3>;
-					qcom,gpu-freq = <320000000>;
-					qcom,bus-freq = <4>;
-					qcom,bus-min = <3>;
-					qcom,bus-max = <5>;
-				};
-
-				/* XO */
-				qcom,gpu-pwrlevel@4 {
-					reg = <4>;
-					qcom,gpu-freq = <0>;
-					qcom,bus-freq = <0>;
-					qcom,bus-min = <0>;
-					qcom,bus-max = <0>;
-				};
-			};
-
-			qcom,gpu-pwrlevels-4 {
-				#address-cells = <1>;
-				#size-cells = <0>;
-
-				qcom,speed-bin = <127>;
-
-				qcom,initial-pwrlevel = <2>;
-				qcom,ca-target-pwrlevel = <1>;
-
-				/* SVS_L1 */
-				qcom,gpu-pwrlevel@0 {
-					reg = <0>;
-					qcom,gpu-freq = <600000000>;
-					qcom,bus-freq = <11>;
-					qcom,bus-min = <8>;
-					qcom,bus-max = <11>;
-				};
-
-				/* SVS */
-				qcom,gpu-pwrlevel@1 {
-					reg = <1>;
-					qcom,gpu-freq = <465000000>;
-					qcom,bus-freq = <7>;
-					qcom,bus-min = <5>;
-					qcom,bus-max = <9>;
-				};
-
-				/* LOW SVS */
-				qcom,gpu-pwrlevel@2 {
-					reg = <2>;
-					qcom,gpu-freq = <320000000>;
-					qcom,bus-freq = <4>;
-					qcom,bus-min = <3>;
-					qcom,bus-max = <5>;
-				};
-
-				/* XO */
-				qcom,gpu-pwrlevel@3 {
-					reg = <3>;
 					qcom,gpu-freq = <0>;
 					qcom,bus-freq = <0>;
 					qcom,bus-min = <0>;

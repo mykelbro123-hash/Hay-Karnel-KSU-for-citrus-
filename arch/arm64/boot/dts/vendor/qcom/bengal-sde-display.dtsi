@@ -164,12 +164,11 @@
 	qcom,mdss-dsi-panel-max-error-count = <3 3>;
 	qcom,mdss-dsi-t-clk-post = <0x0f>;
 	qcom,mdss-dsi-t-clk-pre = <0x37>;
-	qcom,mdss-dsi-panel-framerate = <60>;
+	qcom,mdss-dsi-panel-framerate = <75>;
 	qcom,dsi-select-clocks = "mux_byte_clk0", "mux_pixel_clk0",
 				"src_byte_clk0", "src_pixel_clk0",
 				"shadow_byte_clk0", "shadow_pixel_clk0";
-	qcom,dsi-dyn-clk-list =
-		<976190400 988392784 984325320 980257864>;
+	qcom,dsi-dyn-clk-list = <1220238000 1235490980 1230406650 1225322330>;
 	qcom,dsi-dyn-clk-type = "constant-fps-adjust-vfp";
 	qcom,mdss-dsi-display-timings {
 		timing@0{
@@ -199,13 +198,12 @@
 	qcom,mdss-dsi-panel-max-error-count = <3 3 3 3>;
 	qcom,mdss-dsi-t-clk-post = <0x0e>;
 	qcom,mdss-dsi-t-clk-pre = <0x35>;
-	qcom,mdss-dsi-panel-framerate = <60>;
+	qcom,mdss-dsi-panel-framerate = <75>;
 	qcom,dsi-select-clocks = "mux_byte_clk0", "mux_pixel_clk0",
 				"src_byte_clk0", "src_pixel_clk0",
 				"shadow_byte_clk0", "shadow_pixel_clk0";
 	//qcom,dsi-dyn-clk-enable;
-	qcom,dsi-dyn-clk-list =
-		<976190400 988392784 984325320 980257864>;
+	qcom,dsi-dyn-clk-list = <1220238000 1235490980 1230406650 1225322330>;
 	qcom,dsi-dyn-clk-type = "constant-fps-adjust-vfp";
 	qcom,mdss-dsi-display-timings {
 		timing@0{
@@ -231,11 +229,11 @@
 	qcom,mdss-dsi-panel-max-error-count = <0x03>;
 	qcom,mdss-dsi-t-clk-post = <0x0f>;
 	qcom,mdss-dsi-t-clk-pre = <0x37>;
-	qcom,mdss-dsi-panel-framerate = <60>;
+	qcom,mdss-dsi-panel-framerate = <75>;
         qcom,dsi-select-clocks = "mux_byte_clk0", "mux_pixel_clk0",
 				"src_byte_clk0", "src_pixel_clk0",
 				"shadow_byte_clk0", "shadow_pixel_clk0";
-	qcom,dsi-dyn-clk-list = <0x3a2f7bc0 0x3ae9ad50 0x3aab9cc8 0x3a6d8c48>;
+	qcom,dsi-dyn-clk-list = <0 3 2 8 0 0 3 11 62 0 3 11 10 0 3 7 10 60>;
 	qcom,dsi-dyn-clk-type = "constant-fps-adjust-vfp";
 	qcom,mdss-dsi-display-timings {
 		timing@0{
