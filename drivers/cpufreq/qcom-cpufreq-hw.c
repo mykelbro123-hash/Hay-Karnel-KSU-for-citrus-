@@ -565,7 +565,7 @@ static int qcom_cpufreq_hw_read_lut(struct platform_device *pdev,
 		u32 hw_volt_reg = readl_relaxed(base_volt + (i - 1) * lut_row_size);
 
 		for (k = 0; k < of_len && i < lut_max_entries; k++) {
-			u32 dts_freq = of_table[k].freq;
+			u32 dts_freq = of_table[k];
 
 			if (dts_freq > last_freq && dts_freq <= 2534400) {
 				u32 new_freq_reg, new_volt_reg, volt_mv;
