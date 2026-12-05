@@ -555,6 +555,37 @@ static int qcom_cpufreq_hw_read_lut(struct platform_device *pdev,
 		}
 	}
 
+	/* Auto-sync OC steps from DTSI (above 2016MHz / lval 105 up to 2516MHz / lval 131) */
+	if (of_table && i > 0 && i < lut_max_entries) {
+		int k;
+		u32 last_freq = c->table[i - 1].frequency;
+		u32 cur_volt = volt;
+		u32 step_lval;
+
+		for (k = 0; k < of_len && i < lut_max_entries; k++) {
+			u32 dts_freq = of_table[k].freq;
+
+			if (dts_freq > last_freq && dts_freq <= 2534400) {
+				step_lval = (dts_freq * 1000) / c->xo_rate;
+				c->table[i].frequency = (c->xo_rate * step_lval) / 1000;
+				c->table[i].flags = CPUFREQ_BOOST_FREQ;
+
+				cur_volt += 15000;
+				if (cur_volt > 1050000)
+					cur_volt = 1050000;
+
+				for_each_cpu(cpu, &c->related_cpus) {
+					cpu_dev = get_cpu_device(cpu);
+					if (!cpu_dev)
+						continue;
+					dev_pm_opp_add(cpu_dev, c->table[i].frequency * 1000, cur_volt);
+				}
+				last_freq = c->table[i].frequency;
+				i++;
+			}
+		}
+	}
+
 	c->lut_max_entries = i;
 	c->table[i].frequency = CPUFREQ_TABLE_END;
 
