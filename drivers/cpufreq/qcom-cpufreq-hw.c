@@ -555,17 +555,21 @@ static int qcom_cpufreq_hw_read_lut(struct platform_device *pdev,
 		}
 	}
 
-	/* Auto-sync OC steps from DTSI (above 2016MHz / lval 105 up to 2516MHz / lval 131) */
+	/* Auto-sync OC steps from DTSI & program Hardware LUT (2016MHz/lval 105 -> 2516MHz/lval 131) */
 	if (of_table && i > 0 && i < lut_max_entries) {
 		int k;
 		u32 last_freq = c->table[i - 1].frequency;
 		u32 cur_volt = volt;
 		u32 step_lval;
+		u32 hw_freq_reg = readl_relaxed(base_freq + (i - 1) * lut_row_size);
+		u32 hw_volt_reg = readl_relaxed(base_volt + (i - 1) * lut_row_size);
 
 		for (k = 0; k < of_len && i < lut_max_entries; k++) {
 			u32 dts_freq = of_table[k].freq;
 
 			if (dts_freq > last_freq && dts_freq <= 2534400) {
+				u32 new_freq_reg, new_volt_reg, volt_mv;
+
 				step_lval = (dts_freq * 1000) / c->xo_rate;
 				c->table[i].frequency = (c->xo_rate * step_lval) / 1000;
 				c->table[i].flags = CPUFREQ_BOOST_FREQ;
@@ -573,6 +577,13 @@ static int qcom_cpufreq_hw_read_lut(struct platform_device *pdev,
 				cur_volt += 15000;
 				if (cur_volt > 1050000)
 					cur_volt = 1050000;
+
+				/* Tulis L-val & Voltase mV ke Register Hardware OSM LUT */
+				volt_mv = cur_volt / 1000;
+				new_freq_reg = (hw_freq_reg & ~GENMASK(7, 0)) | (step_lval & GENMASK(7, 0));
+				new_volt_reg = (hw_volt_reg & ~GENMASK(11, 0)) | (volt_mv & GENMASK(11, 0));
+				writel_relaxed(new_freq_reg, base_freq + i * lut_row_size);
+				writel_relaxed(new_volt_reg, base_volt + i * lut_row_size);
 
 				for_each_cpu(cpu, &c->related_cpus) {
 					cpu_dev = get_cpu_device(cpu);
