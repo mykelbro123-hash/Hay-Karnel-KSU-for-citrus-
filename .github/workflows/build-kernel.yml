@@ -5,35 +5,43 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
-    - name: Checkout source
-      uses: actions/checkout@v4
-      with:
-        submodules: recursive
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
 
-    - name: Making the Environment leaner
-      run: sudo snap list && sudo snap remove firefox && sudo apt remove -y snapd
+      - name: Making the Environment leaner
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo apt-get clean
 
-    - name: Update Environment
-      run: sudo apt update -y
+      - name: Update Environment
+        run: sudo apt-get update -y
 
-    - name: Install Dependencies
-      run: |
-        sudo apt install -y git-core gnupg build-essential zip \
-        curl libarchive-tools flex \
-        unzip python2 python3 python3-pip python3-dev \
-        python-is-python3 ccache libncurses5 lzop \
-        patchelf git-lfs ripgrep clang-11 &> /dev/null
+      - name: Install Dependencies
+        run: |
+          sudo apt-get install -y bc bison build-essential ccache curl flex git gnupg gperf \
+          imagemagick libncurses5-dev libsdl1.2-dev libssl-dev libxml2 libxml2-utils lzop \
+          pngcrush rsync schedtool squashfs-tools xsltproc zip zlib1g-dev unzip cpio \
+          libelf-dev python3 python-is-python3 zstd lz4
 
-    - name: Download Neutron Toolchain
-      run: bash scripts/hani-ci.sh --tools
+      - name: Download Neutron Toolchain & AnyKernel3
+        run: |
+          mkdir -p "$HOME/tc"
+          git clone --depth=1 https://github.com "$HOME/tc/AnyKernel3" || true
+          bash scripts/hani-ci.sh --tools
 
-    - name: Build hanikrnl.
-      run: bash scripts/hani-ci.sh --build
+      - name: Build hanikrnl.
+        run: bash scripts/hani-ci.sh --build
 
-    - name: Upload kernel
-      uses: actions/upload-artifact@v4
-      with:
-        name: hanikrnl-android
-        path: 4.19-hanikrnl.android-*-chime*.zip
+      - name: Upload kernel
+        uses: actions/upload-artifact@v4
+        with:
+          name: hanikrnl-android
+          path: |
+            *.zip
+            out/arch/arm64/boot/Image.gz-dtb
+            out/arch/arm64/boot/dtbo.img
+          if-no-files-found: warn
